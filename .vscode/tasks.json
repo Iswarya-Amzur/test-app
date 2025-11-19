@@ -1,0 +1,66 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start Docker Containers",
+			"type": "shell",
+			"command": "docker-compose up -d",
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Stop Docker Containers",
+			"type": "shell",
+			"command": "docker-compose down",
+			"problemMatcher": []
+		},
+		{
+			"label": "View Docker Logs",
+			"type": "shell",
+			"command": "docker-compose logs -f",
+			"problemMatcher": [],
+			"isBackground": true
+		},
+		{
+			"label": "Rebuild and Start",
+			"type": "shell",
+			"command": "docker-compose up --build -d",
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Launch Application in Browser",
+			"type": "shell",
+			"command": "Start-Process 'http://localhost:3000'",
+			"group": "test"
+		},
+		{
+			"label": "Test Application - Launch in Browser",
+			"type": "shell",
+			"command": "Start-Process 'http://localhost:3000'",
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Open Grafana Logs Dashboard",
+			"type": "shell",
+			"command": "Start-Process 'http://localhost:3001/d/app-logs/application-logs-dashboard'",
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Test Backend API",
+			"type": "shell",
+			"command": "curl http://localhost:8000",
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Full Test Suite",
+			"type": "shell",
+			"command": "curl http://localhost:8000; Start-Process 'http://localhost:3000'; Start-Process 'http://localhost:3001/d/app-logs/application-logs-dashboard'",
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}
